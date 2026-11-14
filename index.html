@@ -297,7 +297,7 @@ footer .links{display:flex;justify-content:center;gap:18px;margin:12px 0;flex-wr
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#topo" aria-label="GV Run"><span class="em"><svg class="i"><use href="#i-runner"/></svg></span>GV RUN</a>
-  <a class="btn btn-sm js-checkout" href="#planos" data-cta="short"><span class="t">Começar por R$ 9,90</span></a>
+  <a class="btn btn-sm js-checkout" href="#planos" data-cta="short"><span class="t">Começar por R$ 19,90</span></a>
 </div></header>
 
 <!-- ============ HERO ============ -->
@@ -308,7 +308,7 @@ footer .links{display:flex;justify-content:center;gap:18px;margin:12px 0;flex-wr
     <p class="sub">Um programa estruturado de prevenção e performance para corredores que querem evoluir na corrida sem deixar a preparação física em segundo plano.</p>
     <p class="txt">O GV Run é um sistema de prevenção e performance desenvolvido para corredores que querem preparar o corpo para correr melhor, com mais consistência e menos risco de lesões.</p>
     <div class="cta-row" style="margin-top:0">
-      <a class="btn js-checkout" id="heroCta" href="#planos" data-cta="hero"><span class="t">COMEÇAR AGORA POR R$ 9,90</span><svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="btn js-checkout" id="heroCta" href="#planos" data-cta="hero"><span class="t">COMEÇAR AGORA POR R$ 19,90</span><svg class="i"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="micro" id="heroMicro">Oferta especial para os 100 primeiros corredores.</div>
     <div class="urg" id="urgency">
@@ -440,7 +440,7 @@ footer .links{display:flex;justify-content:center;gap:18px;margin:12px 0;flex-wr
     </div>
   </div>
   <div class="callout">Você não troca de exercício a cada mês: <b>o mesmo exercício evolui em degraus</b>, e a sua dor e a sua corrida entram na conta antes de cada sessão de força.</div>
-  <div class="cta-row center" style="justify-content:center"><a class="btn js-checkout" href="#planos" data-cta="price"><span class="t">QUERO COMEÇAR POR R$ 9,90</span><svg class="i"><use href="#i-arrow"/></svg></a></div>
+  <div class="cta-row center" style="justify-content:center"><a class="btn js-checkout" href="#planos" data-cta="price"><span class="t">QUERO COMEÇAR POR R$ 19,90</span><svg class="i"><use href="#i-arrow"/></svg></a></div>
 </div></section>
 
 <!-- ============ FUNCIONALIDADES ============ -->
@@ -633,7 +633,7 @@ footer .links{display:flex;justify-content:center;gap:18px;margin:12px 0;flex-wr
 <section class="final"><div class="wrap">
   <h2>Sua próxima corrida começa<br><span class="grad">antes da largada.</span></h2>
   <p class="l">Prepare seu corpo.</p><p class="l">Construa consistência.</p><p class="l" style="margin-bottom:30px">Corra melhor.</p>
-  <a class="btn js-checkout" href="#planos" data-cta="final"><span class="t">COMEÇAR AGORA POR R$ 9,90</span><svg class="i"><use href="#i-arrow"/></svg></a>
+  <a class="btn js-checkout" href="#planos" data-cta="final"><span class="t">COMEÇAR AGORA POR R$ 19,90</span><svg class="i"><use href="#i-arrow"/></svg></a>
   <div class="micro" id="finalMicro">Oferta exclusiva para os 100 primeiros.</div>
 </div></section>
 
@@ -644,7 +644,7 @@ footer .links{display:flex;justify-content:center;gap:18px;margin:12px 0;flex-wr
   <div style="margin-top:8px">Pagamento processado pela Hotmart. &nbsp;© <span id="yr">2026</span> GV Performance. Todos os direitos reservados.</div>
 </div></footer>
 
-<div class="sticky" id="sticky"><a class="btn js-checkout" href="#planos" data-cta="sticky"><span class="t">COMEÇAR POR R$ 9,90</span></a></div>
+<div class="sticky" id="sticky"><a class="btn js-checkout" href="#planos" data-cta="sticky"><span class="t">COMEÇAR POR R$ 19,90</span></a></div>
 
 <script>
 /* =====================================================================
@@ -653,7 +653,7 @@ footer .links{display:flex;justify-content:center;gap:18px;margin:12px 0;flex-wr
 const CONFIG = {
   // Qual oferta está ativa agora: 1 = primeiro lote, 2 = segundo lote, 3 = preço oficial.
   // (Se o 1º lote estiver com 0 vagas, a página passa sozinha para o 2º lote.)
-  lote: 1,
+  lote: 2,
 
   // Contador de vagas do primeiro lote. Atualize conforme as vendas reais.
   vagasTotal: 100,
@@ -738,6 +738,7 @@ const CONFIG = {
     if (n === lote) { el.classList.add('is-active'); st.textContent = 'Ativo agora'; }
     else {
       const closed = n < lote;
+      if (closed && n === 1) { el.style.display = 'none'; return; }
       el.classList.add(closed ? 'is-closed' : 'is-soon');
       st.textContent = closed ? 'Encerrado' : (n === 2 ? 'Após o 1º lote' : (lote === 1 ? 'Após os lotes' : 'Após o 2º lote'));
       t.textContent = closed ? 'OFERTA ENCERRADA' : 'DISPONÍVEL EM BREVE';
